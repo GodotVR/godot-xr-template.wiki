@@ -27,7 +27,7 @@ If multiple instances of the item will be scattered throughout the world, then t
 
 ## Creating Zones
 Before creating zones, the application should:
-1. Create a new ZoneBase scene extending from the PersistentZone scene
+1. Create a new ZoneBase scene extending from the PersistentZone scene (persistent_zone.tscn)
 2. Set the `item_database` to refer to the applications PersistentItemDatabase resource
 3. Configure the XROrigin3D with all the standard player movement options and pockets
 
