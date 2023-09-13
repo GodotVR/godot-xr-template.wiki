@@ -12,6 +12,8 @@ The persistence system consists of the following main types:
 - PersistentZone - a scene that synchronizes its state to the PersistentWorld
 
 
+# Usage & World Design
+
 ## Creating Items
 Creating a new item involves:
 1. Creating a PersistentItemType resource defining the type information for every type of item
@@ -88,4 +90,43 @@ classDiagram
     PersistentConfig ..> PersistentItemDatabase : Refers
     PersistentZoneDatabase ..> "many" PersistentZoneInfo : Refers
     PersistentItemDatabase ..> "many" PersistentItemType : Refers
+```
+
+
+# Running State
+
+The following UML diagram shows the relationship between running objects.
+
+```mermaid
+---
+Class Diagram
+---
+classDiagram
+    class PersistentWorld {
+        -Dictionary data
+    }
+
+    class GameState {
+        +PersistentZone current_zone
+    }
+
+    class PersistentZone~XRToolsSceneBase~ {
+        +PersistentZoneInfo zone_info
+    }
+
+    class PersistentItem~XRToolsPickable~ {
+        +String item_id
+        +PersistentItemType item_type
+    }
+
+    class PersistentPocket~XRToolsSnapZone~ {
+        +String pocket_id
+        +PersistentItem picked_up_object
+    }
+
+    PersistentWorld <|-- GameState : Inheritance
+    GameState <..> PersistentZone : Refers
+    PersistentZone ..> "many" PersistentItem : Contains
+    PersistentItem ..> "many" PersistentPocket : Contains
+    PersistentItem <.. PersistentPocket : Holds
 ```
