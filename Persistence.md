@@ -68,11 +68,11 @@ The following UML diagram shows the relationship between the resource definition
 Class Diagram
 ---
 classDiagram
-    class PersistentConfig~Resource~ {
+    class PersistentWorld {
+        +PersistentWorld instance$
         +String save_file_password
         +PersistentZoneDatabase zone_database
         +PersistentItemDatabase item_database
-        +PersistentZoneInfo starting_zone
     }
 
     class PersistentZoneDatabase~Resource~ {
@@ -93,11 +93,13 @@ classDiagram
         +String instance_scene
     }
 
-    PersistentConfig ..> PersistentZoneDatabase : Refers
-    PersistentConfig ..> PersistentItemDatabase : Refers
+    PersistentWorld ..> PersistentZoneDatabase : Refers
+    PersistentWorld ..> PersistentItemDatabase : Refers
     PersistentZoneDatabase ..> "many" PersistentZoneInfo : Refers
     PersistentItemDatabase ..> "many" PersistentItemType : Refers
 ```
+
+The PersistentWorld (extended by the custom GameState and configured by the developer) refers to the zone and item databases. As the PersistentWorld has a static `instance` refence, it means any persistence object can access the database of zones and items.
 
 
 # Running State
@@ -110,11 +112,16 @@ Class Diagram
 ---
 classDiagram
     class PersistentWorld {
+        +PersistentWorld instance$
         -Dictionary data
     }
 
     class GameState {
         +PersistentZone current_zone
+    }
+
+    class PersistentStaging {
+        +PersistentStaging instance$
     }
 
     class PersistentZone~XRToolsSceneBase~ {
@@ -136,4 +143,8 @@ classDiagram
     PersistentZone ..> "many" PersistentItem : Contains
     PersistentItem ..> "many" PersistentPocket : Contains
     PersistentItem <.. PersistentPocket : Holds
+    GameState..> PersistentStaging : Uses
+    PersistentZone <..> PersistentStaging : Refers
 ```
+
+Both the PersistentWorld and PersistentStaging have static `instance` references, so any class can trigger a scene transition and manipulate the game state. PersistentZones, PersistentItems and PersistentPockets read and write their state information to the PersistentWorld.
